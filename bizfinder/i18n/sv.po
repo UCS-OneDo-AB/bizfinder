@@ -4,12 +4,13 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20260630\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-09 11:50+0000\n"
-"PO-Revision-Date: 2026-07-09 11:50+0000\n"
+"POT-Creation-Date: 2026-12-04 10:45+0000\n"
+"PO-Revision-Date: 2026-12-04 10:45+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -17,9 +18,15 @@ msgstr ""
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "%(reveals)s reveals · %(amount).2f %(currency)s"
 msgstr "%(reveals)s upplåsningar · %(amount).2f %(currency)s"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/res_partner.py:0
+msgid "%s companies are now monitored by Bizfinder."
+msgstr "%s företag bevakas nu av Bizfinder."
 
 #. module: bizfinder
 #. odoo-python
@@ -29,13 +36,21 @@ msgstr "'%(value)s' är inte ett giltigt tal för %(field)s."
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "'%s' now matches the current filters."
 msgstr "'%s' motsvarar nu de aktuella filtren."
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/models/bizfinder_company_event.py:0
+msgid "(none)"
+msgstr "(ingen)"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/bizfinder_preset.py:0
+#: code:addons/bizfinder/wizard/bizfinder_partner_lookup.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "(unknown)"
 msgstr "(okänd)"
 
@@ -533,6 +548,16 @@ msgid "A CRM lead already exists for this organisation number."
 msgstr "Det finns redan ett CRM-kundämne för detta organisationsnummer."
 
 #. module: bizfinder
+#: model:ir.model.fields,help:bizfinder.field_bizfinder_preset__auto_deliver
+msgid ""
+"A daily job runs this preset and creates CRM leads from new matches. Leads "
+"are created from the redacted preview - no billable reveals."
+msgstr ""
+"Ett dagligt jobb kör den här förinställningen och skapar CRM-kundämnen från "
+"nya träffar. Kundämnen skapas från den maskerade förhandsgranskningen - inga"
+" debiterbara upplåsningar."
+
+#. module: bizfinder
 #: model:ir.model.constraint,message:bizfinder.constraint_bizfinder_preset_name_company_uniq
 msgid "A preset with this name already exists for this company."
 msgstr "Det finns redan en förinställning med detta namn för detta företag."
@@ -555,14 +580,26 @@ msgstr "Åtkomsttoken"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__account_months
 msgid "Account months"
 msgstr "Räkenskapsmånader"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__active
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_active
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_active
+msgid "Active in registry"
+msgstr "Aktiv i registret"
+
+#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__address
 msgid "Address"
 msgstr "Adress"
@@ -579,7 +616,7 @@ msgstr "Avancerade filter"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "All selected prospects already exist in CRM."
 msgstr "Alla valda prospekt finns redan i CRM."
 
@@ -610,6 +647,12 @@ msgid "Any"
 msgstr "Alla"
 
 #. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_company_event_search
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_search
+msgid "Archived"
+msgstr "Arkiverad"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__total_assets
 msgid "Assets"
 msgstr "Tillgångar"
@@ -621,7 +664,7 @@ msgstr "Tillgångar (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_filter_mixin__accountant_obligation
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__accountant_obligation
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__accountant_obligation
@@ -660,17 +703,48 @@ msgid "Auditor reservation to"
 msgstr "Revisorsanmärkning till"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__auto_deliver
+msgid "Auto-deliver leads"
+msgstr "Leverera kundämnen automatiskt"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/bizfinder_preset.py:0
+msgid ""
+"Auto-delivered by preset '%(preset)s'. Contact details not revealed - no "
+"reveal billed."
+msgstr ""
+"Automatiskt levererad av förinställningen '%(preset)s'. Kontaktuppgifter "
+"inte upplåsta - ingen upplåsning debiterad."
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
+msgid "Auto-delivery"
+msgstr "Automatisk leverans"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_reveal_confirm__reveal_count
 msgid "Billable reveals"
 msgstr "Debiterbara upplåsningar"
 
 #. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/res_partner.py:0
+#: code:addons/bizfinder/wizard/bizfinder_partner_lookup.py:0
 #: model:ir.actions.act_window,name:bizfinder.action_bizfinder_search
 #: model:ir.ui.menu,name:bizfinder.menu_bizfinder_search
 #: model_terms:ir.ui.view,arch_db:bizfinder.res_config_settings_view_form_bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_crm_lead_form_bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_crm_lead_search_bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
 msgid "Bizfinder"
 msgstr "Bizfinder"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+msgid "Bizfinder - Lookalike Search"
+msgstr "Bizfinder - Lookalike-sökning"
 
 #. module: bizfinder
 #. odoo-python
@@ -701,6 +775,18 @@ msgid "Bizfinder Billing Usage"
 msgstr "Bizfinder faktureringsanvändning"
 
 #. module: bizfinder
+#: model:ir.model,name:bizfinder.model_bizfinder_company_event
+msgid "Bizfinder Company Event"
+msgstr "Bizfinder-företagshändelse"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
+msgid "Bizfinder Events"
+msgstr "Bizfinder-händelser"
+
+#. module: bizfinder
 #: model:ir.model,name:bizfinder.model_bizfinder_filter_mixin
 msgid "Bizfinder Filter Mixin"
 msgstr "Bizfinder filter-mixin"
@@ -709,6 +795,16 @@ msgstr "Bizfinder filter-mixin"
 #: model:res.groups,name:bizfinder.group_bizfinder_monitoring
 msgid "Bizfinder Monitoring"
 msgstr "Bizfinder-bevakning"
+
+#. module: bizfinder
+#: model:ir.model,name:bizfinder.model_bizfinder_partner_lookup
+msgid "Bizfinder Partner Lookup"
+msgstr "Bizfinder-företagsuppslag"
+
+#. module: bizfinder
+#: model:ir.model,name:bizfinder.model_bizfinder_partner_lookup_line
+msgid "Bizfinder Partner Lookup Result"
+msgstr "Resultat för Bizfinder-företagsuppslag"
 
 #. module: bizfinder
 #: model:ir.model,name:bizfinder.model_bizfinder_preset
@@ -732,7 +828,7 @@ msgstr "Bizfinder-dialog för att spara förinställning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_preset_save.py:0
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Bizfinder Search"
 msgstr "Bizfinder-sökning"
@@ -744,7 +840,7 @@ msgstr "Bizfinder-sökguide"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/models/bizfinder_usage.py:0
+#: code:addons/bizfinder/wizard/bizfinder_usage.py:0
 #: model:ir.actions.server,name:bizfinder.action_bizfinder_usage_open
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_usage_form
 msgid "Bizfinder Usage"
@@ -755,6 +851,18 @@ msgstr "Bizfinder-användning"
 #: code:addons/bizfinder/models/bizfinder_client.py:0
 msgid "Bizfinder access token is not configured."
 msgstr "Bizfinder-åtkomsttoken är inte konfigurerad."
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/bizfinder_company_event.py:0
+msgid "Bizfinder alert: %(label)s"
+msgstr "Bizfinder-avisering: %(label)s"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_event_count
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_event_count
+msgid "Bizfinder events"
+msgstr "Bizfinder-händelser"
 
 #. module: bizfinder
 #: model:ir.model,name:bizfinder.model_bizfinder_industry
@@ -770,6 +878,33 @@ msgstr "Bizfinder-information"
 #: model:ir.model,name:bizfinder.model_bizfinder_magnitude
 msgid "Bizfinder magnitude band"
 msgstr "Bizfinder-storleksintervall"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/bizfinder_company_event.py:0
+msgid "Bizfinder: %(label)s"
+msgstr "Bizfinder: %(label)s"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/bizfinder_company_event.py:0
+msgid "Bizfinder: %(label)s - %(old)s → %(new)s"
+msgstr "Bizfinder: %(label)s - %(old)s → %(new)s"
+
+#. module: bizfinder
+#: model:ir.actions.server,name:bizfinder.action_bizfinder_lookalike
+msgid "Bizfinder: Lookalike Search"
+msgstr "Bizfinder: Lookalike-sökning"
+
+#. module: bizfinder
+#: model:ir.actions.server,name:bizfinder.ir_cron_bizfinder_auto_deliver_ir_actions_server
+msgid "Bizfinder: auto-deliver preset leads"
+msgstr "Bizfinder: leverera förinställda leads automatiskt"
+
+#. module: bizfinder
+#: model:ir.actions.server,name:bizfinder.ir_cron_bizfinder_monitoring_ir_actions_server
+msgid "Bizfinder: monitor customer base"
+msgstr "Bizfinder: bevaka kundbas"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__key
@@ -789,11 +924,13 @@ msgstr "Kassa och bank"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Cash and bank (tkr)"
 msgstr "Kassa och bank (tkr)"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__city
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__city
 msgid "City"
 msgstr "Ort"
@@ -808,6 +945,11 @@ msgstr "Rensa förinställning"
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_usage__client_id
 msgid "Client"
 msgstr "Klient"
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_partner_lookup_form
+msgid "Close"
+msgstr "Stäng"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__code
@@ -850,15 +992,14 @@ msgid "Companies"
 msgstr "Företag"
 
 #. module: bizfinder
-#: model_terms:ir.ui.view,arch_db:bizfinder.res_config_settings_view_form_bizfinder
-msgid "Daily registry sync of monitored companies: status, financial health and change events on company contacts."
-msgstr "Daglig registersynk av bevakade företag: status, finansiell hälsa och ändringshändelser på företagskontakter."
-
-#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_partner_lookup.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__partner_id
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__company_id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__name
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_company_event_search
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_crm_lead_form_bizfinder
@@ -866,15 +1007,38 @@ msgid "Company"
 msgstr "Företag"
 
 #. module: bizfinder
+#: model:ir.actions.act_window,name:bizfinder.action_bizfinder_company_event
+#: model:ir.ui.menu,name:bizfinder.menu_bizfinder_company_events
+msgid "Company Events"
+msgstr "Företagshändelser"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_res_config_settings__group_bizfinder_monitoring
+#: model_terms:ir.ui.view,arch_db:bizfinder.res_config_settings_view_form_bizfinder
 msgid "Company Monitoring"
 msgstr "Företagsbevakning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/models/res_partner.py:0
+msgid "Company data synced from Bizfinder."
+msgstr "Företagsdata synkade från Bizfinder."
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Company formed"
 msgstr "Företaget bildat"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__company_name
+msgid "Company name"
+msgstr "Företagsnamn"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__query
+msgid "Company name or org number"
+msgstr "Företagsnamn eller organisationsnummer"
 
 #. module: bizfinder
 #: model:ir.model,name:bizfinder.model_res_config_settings
@@ -893,7 +1057,7 @@ msgstr "Bekräfta och skapa kundämnen"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Confirm billable reveals"
 msgstr "Bekräfta debiterbara upplåsningar"
 
@@ -904,13 +1068,14 @@ msgstr "Anslutning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/models/bizfinder_settings.py:0
+#: code:addons/bizfinder/models/res_config_settings.py:0
 msgid "Connection to the Bizfinder service succeeded."
 msgstr "Anslutningen till Bizfinder-tjänsten lyckades."
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model:ir.model,name:bizfinder.model_res_partner
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -921,26 +1086,18 @@ msgid "Could not reach Bizfinder API %(url)s: %(error)s"
 msgstr "Kunde inte nå Bizfinder-API:et %(url)s: %(error)s"
 
 #. module: bizfinder
-#: model:ir.model,website_form_label:bizfinder.model_crm_lead
-msgid "Create an Opportunity"
-msgstr "Skapa en möjlighet"
-
-#. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Create lead"
 msgstr "Skapa kundämne"
 
 #. module: bizfinder
-#. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
-msgid "Created Bizfinder Leads"
-msgstr "Skapade Bizfinder-kundämnen"
-
-#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_community__create_uid
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__create_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_industry__create_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__create_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__create_uid
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__create_uid
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__create_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__create_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__create_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_region__create_uid
@@ -953,9 +1110,12 @@ msgstr "Skapad av"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_community__create_date
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__create_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_industry__create_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__create_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__create_date
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__create_date
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__create_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__create_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__create_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_region__create_date
@@ -976,6 +1136,11 @@ msgstr ""
 "åtkomsttoken som utfärdats till ditt företag behövs."
 
 #. module: bizfinder
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_health__critical
+msgid "Critical"
+msgstr "Kritisk"
+
+#. module: bizfinder
 #: model:ir.model.fields,help:bizfinder.field_bizfinder_preset__industry_ids
 #: model:ir.model.fields,help:bizfinder.field_bizfinder_search__industry_ids
 msgid "Curated industry shortcuts. Each expands to its SNI prefixes."
@@ -990,7 +1155,7 @@ msgstr "Valuta"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Current liabilities (tkr)"
 msgstr "Kortfristiga skulder (tkr)"
 
@@ -999,6 +1164,15 @@ msgstr "Kortfristiga skulder (tkr)"
 #: model:ir.model.fields,help:bizfinder.field_res_config_settings__bizfinder_access_token
 msgid "Customer tenant token issued by the Bizfinder service."
 msgstr "Kundtoken utfärdad av Bizfinder-tjänsten."
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.res_config_settings_view_form_bizfinder
+msgid ""
+"Daily registry sync of monitored companies: status, financial health and "
+"change events on company contacts."
+msgstr ""
+"Daglig registersynk av bevakade företag: status, finansiell hälsa och "
+"ändringshändelser på företagskontakter."
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_usage__date_from
@@ -1017,6 +1191,11 @@ msgid "Dates"
 msgstr "Datum"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__auto_deliver_user_id
+msgid "Deliver to"
+msgstr "Leverera till"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__description
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__description
 msgid "Description"
@@ -1028,6 +1207,20 @@ msgid "Details"
 msgstr "Detaljer"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__detected_at
+msgid "Detected At"
+msgstr "Upptäckt"
+
+#. module: bizfinder
+#: model:ir.model.fields,help:bizfinder.field_bizfinder_partner_lookup__query
+msgid ""
+"Digits match an organisation-number prefix, anything else matches the "
+"company name."
+msgstr ""
+"Siffror matchar början av ett organisationsnummer, allt annat matchar "
+"företagsnamnet."
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__director_role
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_director_role
 msgid "Director role"
@@ -1036,10 +1229,13 @@ msgstr "Befattning"
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_client__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_community__display_name
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_filter_mixin__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_industry__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__display_name
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__display_name
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_region__display_name
@@ -1050,18 +1246,20 @@ msgstr "Befattning"
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_res_company__display_name
 #: model:ir.model.fields,field_description:bizfinder.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__display_name
 msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Dividend (tkr)"
 msgstr "Utdelning (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__employees
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__employee_magnitude_ids
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__employees
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__employee_magnitude_ids
@@ -1071,6 +1269,8 @@ msgstr "Anställda"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_employees
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_employees
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_employees
 msgid "Employees (bucket)"
 msgstr "Anställda (intervall)"
 
@@ -1106,9 +1306,32 @@ msgid "Estimated total"
 msgstr "Beräknat totalbelopp"
 
 #. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_company_event_form
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_company_event_list
+msgid "Event"
+msgstr "Händelse"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__event_type
+msgid "Event Type"
+msgstr "Händelsetyp"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__event_type_label
+msgid "Event Type Label"
+msgstr "Händelsetypsetikett"
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_company_event_search
+msgid "Event type"
+msgstr "Händelsetyp"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_filter_mixin__f_tax
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__f_tax
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__f_tax
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_f_tax
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_f_tax
 msgid "F-tax"
 msgstr "F-skatt"
 
@@ -1121,10 +1344,26 @@ msgstr "Registrerad för F-skatt"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__fax
 msgid "Fax"
 msgstr "Fax"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/res_partner.py:0
+#: code:addons/bizfinder/wizard/bizfinder_partner_lookup.py:0
+#: model:ir.actions.act_window,name:bizfinder.action_bizfinder_partner_lookup
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_partner_lookup_form
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
+msgid "Fetch from Bizfinder"
+msgstr "Hämta från Bizfinder"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_health
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_health
+msgid "Financial health"
+msgstr "Finansiell hälsa"
 
 #. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
@@ -1134,7 +1373,7 @@ msgstr "Ekonomi & nyckeltal"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Financials (latest year)"
 msgstr "Ekonomi (senaste året)"
 
@@ -1197,14 +1436,21 @@ msgid "Full imported information"
 msgstr "Fullständig importerad information"
 
 #. module: bizfinder
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_health__good
+msgid "Good"
+msgstr "God"
+
+#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Growth"
 msgstr "Tillväxt"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__growth_pct
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_growth_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_growth_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_growth_pct
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Growth %"
@@ -1224,7 +1470,7 @@ msgstr "Har anmärkning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Headcount growth"
 msgstr "Personaltillväxt"
 
@@ -1234,12 +1480,25 @@ msgid "Headcount growth %"
 msgstr "Personaltillväxt %"
 
 #. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_res_partner_filter_bizfinder
+msgid "Health: Critical"
+msgstr "Hälsa: Kritisk"
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_res_partner_filter_bizfinder
+msgid "Health: Warning"
+msgstr "Hälsa: Varning"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_client__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_community__id
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_filter_mixin__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_industry__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__id
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__id
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_region__id
@@ -1250,12 +1509,13 @@ msgstr "Personaltillväxt %"
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__id
 #: model:ir.model.fields,field_description:bizfinder.field_res_company__id
 #: model:ir.model.fields,field_description:bizfinder.field_res_config_settings__id
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__id
 msgid "ID"
 msgstr "ID"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Imported from Creditsafe via Bizfinder."
 msgstr "Importerad från Creditsafe via Bizfinder."
 
@@ -1272,7 +1532,8 @@ msgstr "Bransch"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__sni_text
 msgid "Industry (SNI)"
 msgstr "Bransch (SNI)"
 
@@ -1280,6 +1541,11 @@ msgstr "Bransch (SNI)"
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_crm_lead_form_bizfinder
 msgid "Key figures"
 msgstr "Nyckeltal"
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
+msgid "Key figures (latest statement)"
+msgstr "Nyckeltal (senaste bokslut)"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__kind
@@ -1303,10 +1569,19 @@ msgid "Large (200–999)"
 msgstr "Stort (200–999)"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_last_sync
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_last_sync
+msgid "Last Bizfinder sync"
+msgstr "Senaste Bizfinder-synk"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_community__write_uid
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__write_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_industry__write_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__write_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__write_uid
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__write_uid
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__write_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__write_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__write_uid
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_region__write_uid
@@ -1319,9 +1594,12 @@ msgstr "Senast uppdaterad av"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_community__write_date
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__write_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_industry__write_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_legal_form__write_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_magnitude__write_date
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__write_date
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__write_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__write_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__write_date
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_region__write_date
@@ -1333,8 +1611,13 @@ msgid "Last Updated on"
 msgstr "Senast uppdaterad den"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__auto_deliver_last_run
+msgid "Last delivery run"
+msgstr "Senaste leveranskörning"
+
+#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Latest statement"
 msgstr "Senaste bokslut"
 
@@ -1345,7 +1628,8 @@ msgstr "Kundämne"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__legal_entity_text
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_legal_entity
 msgid "Legal form"
 msgstr "Bolagsform"
@@ -1369,7 +1653,7 @@ msgstr "Plats"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Long-term debts (tkr)"
 msgstr "Långfristiga skulder (tkr)"
 
@@ -1378,6 +1662,17 @@ msgstr "Långfristiga skulder (tkr)"
 #: code:addons/bizfinder/static/src/js/bizfinder_search_form.js:0
 msgid "Manage presets"
 msgstr "Hantera förinställningar"
+
+#. module: bizfinder
+#: model_terms:ir.actions.act_window,help:bizfinder.action_bizfinder_company_event
+msgid ""
+"Mark customers as \"Monitored by Bizfinder\" on the contact form; the\n"
+"         daily sync then records registry changes here and on each company's\n"
+"         chatter."
+msgstr ""
+"Markera kunder som \"Bevakad av Bizfinder\" på kontaktkortet; den dagliga "
+"synkningen registrerar sedan registerändringar här och i respektive företags"
+" logg."
 
 #. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
@@ -1408,6 +1703,11 @@ msgstr "Max antal anställda (exakt)"
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__growth_pct_max
 msgid "Max growth %"
 msgstr "Max tillväxt %"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__auto_deliver_max
+msgid "Max leads per run"
+msgstr "Max kundämnen per körning"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_filter_mixin__net_profit_loss_max
@@ -1476,6 +1776,23 @@ msgid "Min turnover (tkr)"
 msgstr "Min omsättning (tkr)"
 
 #. module: bizfinder
+#: model:ir.actions.server,name:bizfinder.action_bizfinder_monitor_partners
+msgid "Monitor with Bizfinder"
+msgstr "Bevaka med Bizfinder"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_monitored
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_monitored
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_res_partner_filter_bizfinder
+msgid "Monitored by Bizfinder"
+msgstr "Bevakas av Bizfinder"
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
+msgid "Monitoring"
+msgstr "Bevakning"
+
+#. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__month_usage_loaded
 msgid "Month Usage Loaded"
 msgstr "Månadsanvändning inläst"
@@ -1488,7 +1805,7 @@ msgstr "Kommuner (postadress)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__post_community
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_post_community
 msgid "Municipality"
@@ -1510,7 +1827,7 @@ msgstr "Årets resultat"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Net profit/loss (tkr)"
@@ -1525,9 +1842,33 @@ msgstr "Nettoomsättning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_net_sales
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_net_sales
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Net sales (tkr)"
 msgstr "Nettoomsättning (tkr)"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__new_value
+msgid "New Value"
+msgstr "Nytt värde"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__auto_deliver_new_only
+msgid "New companies only"
+msgstr "Endast nya företag"
+
+#. module: bizfinder
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_f_tax__no
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_moms__no
+msgid "No"
+msgstr "Nej"
+
+#. module: bizfinder
+#: model_terms:ir.actions.act_window,help:bizfinder.action_bizfinder_company_event
+msgid "No Bizfinder events yet"
+msgstr "Inga Bizfinder-händelser ännu"
 
 #. module: bizfinder
 #: model:ir.model.fields.selection,name:bizfinder.selection__bizfinder_filter_mixin__f_tax__no
@@ -1552,13 +1893,20 @@ msgstr "Ingen revisor krävs"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "No companies matched your filters. Try widening them."
 msgstr "Inga företag matchade dina filter. Prova att bredda dem."
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_partner_lookup.py:0
+msgid "No companies matched. Try a longer name or org number."
+msgstr ""
+"Inga företag matchade. Prova ett längre namn eller organisationsnummer."
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "No leads were created. The selected prospects could not be revealed."
 msgstr "Inga kundämnen skapades. De valda prospekten kunde inte låsas upp."
 
@@ -1571,25 +1919,59 @@ msgstr "Ingen anmärkning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "No results"
 msgstr "Inga resultat"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/models/bizfinder_usage.py:0
+#: code:addons/bizfinder/models/res_partner.py:0
+msgid ""
+"None of the selected contacts is a company with a Company ID (organisation "
+"number)."
+msgstr ""
+"Ingen av de valda kontakterna är ett företag med företags-ID "
+"(organisationsnummer)."
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+msgid ""
+"None of these leads carries Bizfinder company data. Lookalike search needs "
+"leads created by Bizfinder."
+msgstr ""
+"Inget av dessa kundämnen har företagsdata från Bizfinder. Lookalike-sökning "
+"kräver kundämnen skapade av Bizfinder."
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__old_value
+msgid "Old Value"
+msgstr "Tidigare värde"
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/wizard/bizfinder_usage.py:0
 msgid "Only Sales managers can view Bizfinder billing usage."
 msgstr "Endast försäljningschefer kan se Bizfinders faktureringsanvändning."
 
 #. module: bizfinder
+#: model:ir.model.fields,help:bizfinder.field_bizfinder_preset__auto_deliver_new_only
+msgid ""
+"Only deliver companies that entered the registry since the last run (first "
+"run: the last 7 days)."
+msgstr ""
+"Leverera endast företag som tillkommit i registret sedan förra körningen "
+"(första körningen: senaste 7 dagarna)."
+
+#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Operating income (tkr)"
 msgstr "Rörelseintäkter (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__operating_margin_pct
 msgid "Operating margin %"
 msgstr "Rörelsemarginal %"
@@ -1602,7 +1984,8 @@ msgstr "Rörelseresultat"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Operating result (tkr)"
 msgstr "Rörelseresultat (tkr)"
 
@@ -1612,23 +1995,34 @@ msgid "Optional note shown when this preset is picked"
 msgstr "Valfri anteckning som visas när förinställningen väljs"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__organisation_number
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__organisation_number
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Org no."
 msgstr "Org.nr"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_company_event__org_number
+msgid "Org number"
+msgstr "Organisationsnummer"
+
+#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_organisation_number
 msgid "Organisation number"
 msgstr "Organisationsnummer"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Other data"
 msgstr "Övriga uppgifter"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__partner_id
+msgid "Partner to enrich"
+msgstr "Kontakt att berika"
 
 #. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_usage_form
@@ -1637,7 +2031,7 @@ msgstr "Period"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__phone
 msgid "Phone"
 msgstr "Telefon"
@@ -1654,13 +2048,9 @@ msgstr ""
 " upplåsning per valt företag)."
 
 #. module: bizfinder
-#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
-msgid ""
-"Pick a preset to auto-fill filters, or use Save as preset to store the "
-"current ones."
-msgstr ""
-"Välj en förinställning för att fylla i filtren automatiskt, eller använd "
-"Spara som förinställning för att spara de aktuella."
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_partner_lookup_form
+msgid "Pick"
+msgstr "Välj"
 
 #. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
@@ -1704,7 +2094,7 @@ msgstr "Postnummer"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Postal"
 msgstr "Postadress"
 
@@ -1741,7 +2131,7 @@ msgstr "Namn på förinställning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Preset updated"
 msgstr "Förinställning uppdaterad"
 
@@ -1761,21 +2151,25 @@ msgstr "Pris per upplåsning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Profit after financials (tkr)"
 msgstr "Resultat efter finansiella poster (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__profit_margin_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_profit_margin_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_profit_margin_pct
 msgid "Profit margin %"
 msgstr "Vinstmarginal %"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__quick_ratio_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_quick_ratio_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_quick_ratio_pct
 msgid "Quick ratio %"
 msgstr "Kassalikviditet %"
 
@@ -1812,7 +2206,7 @@ msgstr "Län"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__registration_date
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
@@ -1850,6 +2244,20 @@ msgid "Registered to"
 msgstr "Registrerat till"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_status_text
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_status_text
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
+msgid "Registry status"
+msgstr "Registerstatus"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_status_code
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_status_code
+msgid "Registry status code"
+msgstr "Registerstatuskod"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup__line_ids
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__result_line_ids
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Results"
@@ -1892,6 +2300,11 @@ msgid "SNI prefixes"
 msgstr "SNI-prefix"
 
 #. module: bizfinder
+#: model:ir.model.fields,help:bizfinder.field_bizfinder_preset__auto_deliver_user_id
+msgid "Salesperson the auto-delivered leads are assigned to."
+msgstr "Säljare som de automatiskt levererade kundämnena tilldelas."
+
+#. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_save_form
 msgid "Save"
 msgstr "Spara"
@@ -1904,15 +2317,30 @@ msgstr "Spara aktuell som förinställning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_save_form
 msgid "Save filters as preset"
 msgstr "Spara filter som förinställning"
 
 #. module: bizfinder
+#: model:ir.ui.menu,name:bizfinder.menu_bizfinder_search_wizard
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_partner_lookup_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Search"
 msgstr "Sök"
+
+#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_partner_lookup_form
+msgid ""
+"Search by company name or organisation number, then pick a result.\n"
+"          The pick links the company (organisation number) and syncs status\n"
+"          and financials from Bizfinder. Lookup results carry no street or\n"
+"          phone - existing contact details are never overwritten."
+msgstr ""
+"Sök på företagsnamn eller organisationsnummer och välj sedan ett resultat. "
+"Valet kopplar företaget (organisationsnummer) och synkar status och "
+"finansiell data från Bizfinder. Uppslagsresultat innehåller varken adress "
+"eller telefon - befintliga kontaktuppgifter skrivs aldrig över."
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__selected
@@ -1921,7 +2349,7 @@ msgstr "Välj"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Select a preset first, then update it."
 msgstr "Välj först en förinställning och uppdatera den sedan."
 
@@ -1939,7 +2367,7 @@ msgstr "Markera alla resultat"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Select at least one prospect first."
 msgstr "Välj minst ett prospekt först."
 
@@ -1966,6 +2394,23 @@ msgid "Sequence"
 msgstr "Sekvens"
 
 #. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/models/res_partner.py:0
+msgid ""
+"Set the Company ID (organisation number) on this company first, then sync."
+msgstr ""
+"Ange företags-ID (organisationsnummer) på företaget först och synka sedan."
+
+#. module: bizfinder
+#: model:ir.model.fields,help:bizfinder.field_bizfinder_partner_lookup__partner_id
+msgid ""
+"Set when the wizard was opened from an existing company; the picked result "
+"enriches this partner instead of creating a new one."
+msgstr ""
+"Sätts när guiden öppnas från ett befintligt företag; det valda resultatet "
+"berikar den här kontakten i stället för att skapa en ny."
+
+#. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 msgid "Shown when this preset is selected"
 msgstr "Visas när denna förinställning väljs"
@@ -1983,13 +2428,15 @@ msgstr "Litet (10–49)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Solidity"
 msgstr "Soliditet"
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__solidity_pct
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_solidity_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_solidity_pct
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_solidity_pct
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Solidity %"
@@ -2008,12 +2455,14 @@ msgstr "Börja skriva en kommun..."
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__account_date_to
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_account_date_to
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_account_date_to
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_account_date_to
 msgid "Statement date"
 msgstr "Bokslutsdatum"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_preset_form
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Status changed"
@@ -2054,15 +2503,25 @@ msgid "Swedish region (län)"
 msgstr "Svenskt län"
 
 #. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_partner_form_bizfinder
+msgid "Sync now"
+msgstr "Synka nu"
+
+#. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.res_config_settings_view_form_bizfinder
 msgid "Test connection"
 msgstr "Testa anslutning"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "The companies that matched are already in your CRM."
 msgstr "Företagen som matchade finns redan i ditt CRM."
+
+#. module: bizfinder
+#: model:ir.model.constraint,message:bizfinder.constraint_bizfinder_company_event_org_event_detected_uniq
+msgid "This Bizfinder event was already imported."
+msgstr "Denna Bizfinder-händelse har redan importerats."
 
 #. module: bizfinder
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__month_usage_display
@@ -2076,7 +2535,7 @@ msgstr "Denna månad:"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__director_name
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_director_name
 msgid "Top director"
@@ -2084,13 +2543,13 @@ msgstr "Högsta befattningshavare"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Total assets (tkr)"
 msgstr "Summa tillgångar (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Total equity (tkr)"
 msgstr "Summa eget kapital (tkr)"
 
@@ -2107,11 +2566,10 @@ msgstr "Totalpris"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset__net_sales_magnitude_ids
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__turn_over
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_search__net_sales_magnitude_ids
-#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
 msgid "Turnover"
 msgstr "Omsättning"
 
@@ -2128,23 +2586,41 @@ msgstr "Omsättning (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Turnover per employee (tkr)"
 msgstr "Omsättning per anställd (tkr)"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_partner_lookup.py:0
+msgid "Type at least two characters to search."
+msgstr "Skriv minst två tecken för att söka."
+
+#. module: bizfinder
+#. odoo-python
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__number_of_units
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_number_of_units
 msgid "Units"
 msgstr "Arbetsställen"
 
 #. module: bizfinder
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_f_tax__unknown
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_health__unknown
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_moms__unknown
+msgid "Unknown"
+msgstr "Okänd"
+
+#. module: bizfinder
 #. odoo-javascript
 #: code:addons/bizfinder/static/src/js/bizfinder_search_form.js:0
 msgid "Update current preset"
 msgstr "Uppdatera aktuell förinställning"
+
+#. module: bizfinder
+#: model:ir.model.fields,help:bizfinder.field_bizfinder_preset__auto_deliver_max
+msgid "Upper bound on leads created per nightly run."
+msgstr "Övre gräns för antal kundämnen som skapas per nattlig körning."
 
 #. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_usage_form
@@ -2165,7 +2641,7 @@ msgstr "Moms"
 
 #. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 #: model:ir.model.fields,field_description:bizfinder.field_crm_lead__company_vat_number
 msgid "VAT number"
 msgstr "Momsregistreringsnummer"
@@ -2178,8 +2654,14 @@ msgid "VAT registered"
 msgstr "Momsregistrerad"
 
 #. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_res_partner__bizfinder_moms
+#: model:ir.model.fields,field_description:bizfinder.field_res_users__bizfinder_moms
+msgid "VAT registered (moms)"
+msgstr "Momsregistrerad"
+
+#. module: bizfinder
 #. odoo-python
-#: code:addons/bizfinder/wizards/bizfinder_search.py:0
+#: code:addons/bizfinder/wizard/bizfinder_search.py:0
 msgid "Visiting"
 msgstr "Besöksadress"
 
@@ -2212,11 +2694,23 @@ msgid "Visiting municipality"
 msgstr "Besökskommun"
 
 #. module: bizfinder
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_health__warning
+msgid "Warning"
+msgstr "Varning"
+
+#. module: bizfinder
+#: model:ir.model.fields,field_description:bizfinder.field_bizfinder_partner_lookup_line__wizard_id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_preset_save__wizard_id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_result_line__wizard_id
 #: model:ir.model.fields,field_description:bizfinder.field_bizfinder_reveal_confirm__wizard_id
 msgid "Wizard"
 msgstr "Guide"
+
+#. module: bizfinder
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_f_tax__yes
+#: model:ir.model.fields.selection,name:bizfinder.selection__res_partner__bizfinder_moms__yes
+msgid "Yes"
+msgstr "Ja"
 
 #. module: bizfinder
 #: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_search_form
@@ -2230,245 +2724,6 @@ msgid "e.g. Growing IT consultancies in Skåne"
 msgstr "t.ex. Växande IT-konsultbolag i Skåne"
 
 #. module: bizfinder
-msgid "%s companies are now monitored by Bizfinder."
-msgstr "%s företag bevakas nu av Bizfinder."
-
-#. module: bizfinder
-msgid "(none)"
-msgstr "(ingen)"
-
-#. module: bizfinder
-msgid "A daily job runs this preset and creates CRM leads from new matches. Leads are created from the redacted preview - no billable reveals."
-msgstr "Ett dagligt jobb kör den här förinställningen och skapar CRM-kundämnen från nya träffar. Kundämnen skapas från den maskerade förhandsgranskningen - inga debiterbara upplåsningar."
-
-#. module: bizfinder
-msgid "Active in registry"
-msgstr "Aktiv i registret"
-
-#. module: bizfinder
-msgid "Auto-deliver leads"
-msgstr "Leverera kundämnen automatiskt"
-
-#. module: bizfinder
-msgid "Auto-delivered by preset '%(preset)s'. Contact details not revealed - no reveal billed."
-msgstr "Automatiskt levererad av förinställningen '%(preset)s'. Kontaktuppgifter inte upplåsta - ingen upplåsning debiterad."
-
-#. module: bizfinder
-msgid "Auto-delivery"
-msgstr "Automatisk leverans"
-
-#. module: bizfinder
-msgid "Bizfinder - Lookalike Search"
-msgstr "Bizfinder - Lookalike-sökning"
-
-#. module: bizfinder
-msgid "Bizfinder Company Event"
-msgstr "Bizfinder-företagshändelse"
-
-#. module: bizfinder
-msgid "Bizfinder Events"
-msgstr "Bizfinder-händelser"
-
-#. module: bizfinder
-msgid "Bizfinder Partner Lookup"
-msgstr "Bizfinder-företagsuppslag"
-
-#. module: bizfinder
-msgid "Bizfinder Partner Lookup Result"
-msgstr "Resultat för Bizfinder-företagsuppslag"
-
-#. module: bizfinder
-msgid "Bizfinder alert: %(label)s"
-msgstr "Bizfinder-avisering: %(label)s"
-
-#. module: bizfinder
-msgid "Bizfinder events"
-msgstr "Bizfinder-händelser"
-
-#. module: bizfinder
-msgid "Bizfinder: %(label)s"
-msgstr "Bizfinder: %(label)s"
-
-#. module: bizfinder
-msgid "Bizfinder: %(label)s - %(old)s → %(new)s"
-msgstr "Bizfinder: %(label)s - %(old)s → %(new)s"
-
-#. module: bizfinder
-msgid "Bizfinder: Lookalike Search"
-msgstr "Bizfinder: Lookalike-sökning"
-
-#. module: bizfinder
-msgid "Close"
-msgstr "Stäng"
-
-#. module: bizfinder
-msgid "Company Events"
-msgstr "Företagshändelser"
-
-#. module: bizfinder
-msgid "Company data synced from Bizfinder."
-msgstr "Företagsdata synkade från Bizfinder."
-
-#. module: bizfinder
-msgid "Company name"
-msgstr "Företagsnamn"
-
-#. module: bizfinder
-msgid "Company name or org number"
-msgstr "Företagsnamn eller organisationsnummer"
-
-#. module: bizfinder
-msgid "Deliver to"
-msgstr "Leverera till"
-
-#. module: bizfinder
-msgid "Detected At"
-msgstr "Upptäckt"
-
-#. module: bizfinder
-msgid "Digits match an organisation-number prefix, anything else matches the company name."
-msgstr "Siffror matchar början av ett organisationsnummer, allt annat matchar företagsnamnet."
-
-#. module: bizfinder
-msgid "Event"
-msgstr "Händelse"
-
-#. module: bizfinder
-msgid "Event Type"
-msgstr "Händelsetyp"
-
-#. module: bizfinder
-msgid "Event Type Label"
-msgstr "Händelsetypsetikett"
-
-#. module: bizfinder
-msgid "Event type"
-msgstr "Händelsetyp"
-
-#. module: bizfinder
-msgid "Fetch from Bizfinder"
-msgstr "Hämta från Bizfinder"
-
-#. module: bizfinder
-msgid "Financial health"
-msgstr "Finansiell hälsa"
-
-#. module: bizfinder
-msgid "Health: Critical"
-msgstr "Hälsa: Kritisk"
-
-#. module: bizfinder
-msgid "Health: Warning"
-msgstr "Hälsa: Varning"
-
-#. module: bizfinder
-msgid "Key figures (latest statement)"
-msgstr "Nyckeltal (senaste bokslut)"
-
-#. module: bizfinder
-msgid "Last Bizfinder sync"
-msgstr "Senaste Bizfinder-synk"
-
-#. module: bizfinder
-msgid "Last delivery run"
-msgstr "Senaste leveranskörning"
-
-#. module: bizfinder
-msgid "Max leads per run"
-msgstr "Max kundämnen per körning"
-
-#. module: bizfinder
-msgid "Monitor with Bizfinder"
-msgstr "Bevaka med Bizfinder"
-
-#. module: bizfinder
-msgid "Monitored by Bizfinder"
-msgstr "Bevakas av Bizfinder"
-
-#. module: bizfinder
-msgid "Monitoring"
-msgstr "Bevakning"
-
-#. module: bizfinder
-msgid "New Value"
-msgstr "Nytt värde"
-
-#. module: bizfinder
-msgid "New companies only"
-msgstr "Endast nya företag"
-
-#. module: bizfinder
-msgid "No companies matched. Try a longer name or org number."
-msgstr "Inga företag matchade. Prova ett längre namn eller organisationsnummer."
-
-#. module: bizfinder
-msgid "None of the selected contacts is a company with a Company ID (organisation number)."
-msgstr "Ingen av de valda kontakterna är ett företag med företags-ID (organisationsnummer)."
-
-#. module: bizfinder
-msgid "None of these leads carries Bizfinder company data. Lookalike search needs leads created by Bizfinder."
-msgstr "Inget av dessa kundämnen har företagsdata från Bizfinder. Lookalike-sökning kräver kundämnen skapade av Bizfinder."
-
-#. module: bizfinder
-msgid "Old Value"
-msgstr "Tidigare värde"
-
-#. module: bizfinder
-msgid "Only deliver companies that entered the registry since the last run (first run: the last 7 days)."
-msgstr "Leverera endast företag som tillkommit i registret sedan förra körningen (första körningen: senaste 7 dagarna)."
-
-#. module: bizfinder
-msgid "Org number"
-msgstr "Organisationsnummer"
-
-#. module: bizfinder
-msgid "Partner to enrich"
-msgstr "Kontakt att berika"
-
-#. module: bizfinder
-msgid "Pick"
-msgstr "Välj"
-
-#. module: bizfinder
-msgid "Registry status"
-msgstr "Registerstatus"
-
-#. module: bizfinder
-msgid "Registry status code"
-msgstr "Registerstatuskod"
-
-#. module: bizfinder
-msgid "Salesperson the auto-delivered leads are assigned to."
-msgstr "Säljare som de automatiskt levererade kundämnena tilldelas."
-
-#. module: bizfinder
-msgid "Search by company name or organisation number, then pick a result. The pick links the company (organisation number) and syncs status and financials from Bizfinder. Lookup results carry no street or phone - existing contact details are never overwritten."
-msgstr "Sök på företagsnamn eller organisationsnummer och välj sedan ett resultat. Valet kopplar företaget (organisationsnummer) och synkar status och finansiell data från Bizfinder. Uppslagsresultat innehåller varken adress eller telefon - befintliga kontaktuppgifter skrivs aldrig över."
-
-#. module: bizfinder
-msgid "Set the Company ID (organisation number) on this company first, then sync."
-msgstr "Ange företags-ID (organisationsnummer) på företaget först och synka sedan."
-
-#. module: bizfinder
-msgid "Set when the wizard was opened from an existing company; the picked result enriches this partner instead of creating a new one."
-msgstr "Sätts när guiden öppnas från ett befintligt företag; det valda resultatet berikar den här kontakten i stället för att skapa en ny."
-
-#. module: bizfinder
-msgid "Sync now"
-msgstr "Synka nu"
-
-#. module: bizfinder
-msgid "Type at least two characters to search."
-msgstr "Skriv minst två tecken för att söka."
-
-#. module: bizfinder
-msgid "Upper bound on leads created per nightly run."
-msgstr "Övre gräns för antal kundämnen som skapas per nattlig körning."
-
-#. module: bizfinder
-msgid "VAT registered (moms)"
-msgstr "Momsregistrerad"
-
-#. module: bizfinder
+#: model_terms:ir.ui.view,arch_db:bizfinder.view_bizfinder_partner_lookup_form
 msgid "e.g. Nordfält Bygg or 556677"
 msgstr "t.ex. Nordfält Bygg eller 556677"

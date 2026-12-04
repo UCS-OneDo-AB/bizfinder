@@ -106,7 +106,7 @@ class BizfinderClient(models.AbstractModel):
         return int(r.json().get('hitCount', 0))
 
     @api.model
-    def search(self, values: list[dict], skip: int = 0, take: int = 200) -> list[dict]:
+    def search_prospects(self, values: list[dict], skip: int = 0, take: int = 200) -> list[dict]:
         r = self._request(
             'POST',
             "/api/v1/insight/prospects",

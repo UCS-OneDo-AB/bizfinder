@@ -37,6 +37,7 @@ class BizfinderCompanyEvent(models.Model):
     _description = 'Bizfinder Company Event'
     _order = 'detected_at desc'
 
+    active = fields.Boolean(default=True)
     partner_id = fields.Many2one('res.partner', string='Company', ondelete='cascade', index=True)
     org_number = fields.Char(string='Org number', required=True, index=True)
     company_name = fields.Char(string='Company name')
@@ -147,7 +148,7 @@ class BizfinderCompanyEvent(models.Model):
         Event = self.sudo()
         existing = {
             (e.org_number, e.event_type, e.detected_at)
-            for e in Event.search([('org_number', 'in', batch_orgs)])
+            for e in Event.with_context(active_test=False).search([('org_number', 'in', batch_orgs)])
         }
         newest = None
         for row in rows:

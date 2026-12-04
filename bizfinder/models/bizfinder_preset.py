@@ -134,6 +134,7 @@ class BizfinderPreset(models.Model):
     _order = 'name'
 
     name = fields.Char(required=True, translate=True)
+    active = fields.Boolean(default=True)
     description = fields.Text(
         translate=True,
         help="Shown when this preset is selected on the prospect search.",
@@ -348,7 +349,7 @@ class BizfinderPreset(models.Model):
                 'SelectRange': {'min': since.strftime('%Y-%m-%dT%H:%M:%SZ')},
             })
         take = max(1, self.auto_deliver_max or 25)
-        rows = self.env['bizfinder.client'].search(values, skip=0, take=take)
+        rows = self.env['bizfinder.client'].search_prospects(values, skip=0, take=take)
         created = self._auto_deliver_create_leads(rows)
         self.write({'auto_deliver_last_run': now})
         _logger.info(

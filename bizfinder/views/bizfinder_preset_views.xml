@@ -158,6 +158,18 @@
     </field>
   </record>
 
+  <record id="view_bizfinder_preset_search" model="ir.ui.view">
+    <field name="name">bizfinder.preset.search</field>
+    <field name="model">bizfinder.preset</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="description"/>
+        <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+      </search>
+    </field>
+  </record>
+
   <record id="action_bizfinder_preset" model="ir.actions.act_window">
     <field name="name">Presets</field>
     <field name="res_model">bizfinder.preset</field>
