@@ -10,6 +10,7 @@ from . import (
     test_presets,
     test_search,
     test_selection_billing,
+    test_settings,
     test_suppression,
     test_tour,
     test_usage,

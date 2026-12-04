@@ -194,6 +194,11 @@
                           class="btn btn-link btn-sm p-0 ms-2 align-baseline"/>
                 </span>
               </div>
+              <p class="text-muted small mt-2 mb-2">
+                Phone, director, address and other contact details are
+                redacted in the preview and revealed only when you create
+                leads (one billable reveal per selected company).
+              </p>
               <field name="result_line_ids" nolabel="1">
                 <list editable="top" create="false" delete="false">
                   <field name="selected" width="40px"/>
@@ -227,11 +232,6 @@
                   <field name="vat_number" optional="hide"/>
                 </list>
               </field>
-              <p class="text-muted small mt-2 mb-0">
-                Phone, director, address and other contact details are
-                redacted in the preview and revealed only when you create
-                leads (one billable reveal per selected company).
-              </p>
             </page>
           </notebook>
         </sheet>

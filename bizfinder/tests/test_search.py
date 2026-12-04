@@ -4,7 +4,7 @@
 Every external ``bizfinder.client`` call is mocked through
 ``BizfinderTestCommon.mock_client`` so these tests never touch the network.
 Assertions are traced to the real source in
-``src/bizfinder/wizards/bizfinder_search.py``:
+``src/bizfinder/wizard/bizfinder_search.py``:
 
 * the camelCase -> ORM mapping that builds ``bizfinder.result.line`` records
   (action_search lines ~205-245);
@@ -13,16 +13,18 @@ Assertions are traced to the real source in
   (lines ~246-248);
 * the "no results" notification branch (lines ~250-264); and
 * ``_refresh_billing_pricing`` (lines ~266-270) and the paging contract
-  ``client.search(values, skip=0, take=PAGE_SIZE)`` with ``PAGE_SIZE == 200``.
+  ``client.search_prospects(values, skip=0, take=PAGE_SIZE)`` with ``PAGE_SIZE == 200``.
 """
 
 from datetime import date
 
+from freezegun import freeze_time
 from odoo.tests import tagged
 
 from .common import BizfinderTestCommon
 
 
+@freeze_time(BizfinderTestCommon.FROZEN_TIME)
 @tagged('post_install', '-at_install')
 class TestBizfinderActionSearch(BizfinderTestCommon):
 

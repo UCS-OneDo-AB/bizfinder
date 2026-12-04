@@ -21,12 +21,14 @@ import copy
 from contextlib import ExitStack, contextmanager
 from unittest.mock import patch
 
+from freezegun import freeze_time
+
 # Patch target for the external HTTP client. Patching the methods on this class
 # is the documented mock pattern: the wizard resolves ``self.env['bizfinder.client']``
 # whose registry class inherits these methods, so a ``patch.object`` here is
 # seen by the wizard at call time.
 from odoo.addons.bizfinder.models.bizfinder_client import BizfinderClient
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import HttpCase, TransactionCase, tagged
 
 _UNSET = object()
 
@@ -411,6 +413,11 @@ class BizfinderTestCommon(TransactionCase):
     # via ``mock_client(preview=...)`` to exercise the dedup / no-results paths.
     DEFAULT_HIT_COUNT = len(SEARCH_ROWS)
 
+    # Fixed test clock matching the historical statement dates in the fixtures
+    # below (skipped on HttpCase browser tours so Chromium/HTTP timeouts keep
+    # running against the live clock).
+    FROZEN_TIME = '2026-06-15 10:00:00'
+
     # --------------------------------------------------------------- setup
     @classmethod
     def setUpClass(cls):
@@ -419,6 +426,13 @@ class BizfinderTestCommon(TransactionCase):
         # wizard creates is tagged with this Source, and crm.lead.is_bizfinder_lead
         # keys its Bizfinder tab off it.
         cls.utm_source_bizfinder = cls.env.ref('bizfinder.utm_source_bizfinder')
+
+    def setUp(self):
+        super().setUp()
+        if not isinstance(self, HttpCase):
+            freezer = freeze_time(self.FROZEN_TIME)
+            freezer.start()
+            self.addCleanup(freezer.stop)
 
     # --------------------------------------------------------- fixture access
     @classmethod
@@ -475,7 +489,8 @@ class BizfinderTestCommon(TransactionCase):
     @contextmanager
     def mock_client(self, search=_UNSET, preview=_UNSET, reveal=_UNSET,
                     pricing=_UNSET, usage=_UNSET, search_context=_UNSET,
-                    company_status=_UNSET, events=_UNSET, lookup=_UNSET):
+                    company_status=_UNSET, events=_UNSET, lookup=_UNSET,
+                    validate=_UNSET):
         """Patch every external ``BizfinderClient`` method the module calls.
 
         All eight are always patched so a test can never reach the network.
@@ -527,6 +542,8 @@ class BizfinderTestCommon(TransactionCase):
             events = self.sample_event_rows()
         if lookup is _UNSET:
             lookup = self.sample_lookup_rows()
+        if validate is _UNSET:
+            validate = True
 
         def _stub(value):
             # Plain function bound as the model method; ``_model`` is the
@@ -540,7 +557,7 @@ class BizfinderTestCommon(TransactionCase):
 
         with ExitStack() as stack:
             stack.enter_context(
-                patch.object(BizfinderClient, 'search', _stub(search)))
+                patch.object(BizfinderClient, 'search_prospects', _stub(search)))
             stack.enter_context(
                 patch.object(BizfinderClient, 'preview', _stub(preview)))
             stack.enter_context(
@@ -561,6 +578,8 @@ class BizfinderTestCommon(TransactionCase):
                 patch.object(BizfinderClient, 'events', _stub(events)))
             stack.enter_context(
                 patch.object(BizfinderClient, 'lookup', _stub(lookup)))
+            stack.enter_context(
+                patch.object(BizfinderClient, 'validate', _stub(validate)))
             yield
 
     # ------------------------------------------------------ flow shortcuts

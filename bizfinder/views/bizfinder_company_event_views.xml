@@ -4,7 +4,7 @@
     <field name="name">bizfinder.company.event.list</field>
     <field name="model">bizfinder.company.event</field>
     <field name="arch" type="xml">
-      <list create="false" edit="false" delete="false">
+      <list create="false" edit="false">
         <field name="detected_at"/>
         <field name="partner_id"/>
         <field name="org_number"/>
@@ -20,7 +20,7 @@
     <field name="name">bizfinder.company.event.form</field>
     <field name="model">bizfinder.company.event</field>
     <field name="arch" type="xml">
-      <form create="false" edit="false" delete="false">
+      <form create="false" edit="false">
         <sheet>
           <group>
             <group>
@@ -51,6 +51,8 @@
         <field name="partner_id"/>
         <field name="org_number"/>
         <field name="event_type"/>
+        <separator/>
+        <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
         <group name="group_by">
           <filter name="group_partner" string="Company" context="{'group_by': 'partner_id'}"/>
           <filter name="group_event_type" string="Event type" context="{'group_by': 'event_type'}"/>

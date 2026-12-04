@@ -16,12 +16,14 @@ never touch the network.
 
 from datetime import date
 
+from freezegun import freeze_time
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from .common import BizfinderTestCommon
 
 
+@freeze_time(BizfinderTestCommon.FROZEN_TIME)
 @tagged('post_install', '-at_install')
 class TestCreateLeads(BizfinderTestCommon):
 
